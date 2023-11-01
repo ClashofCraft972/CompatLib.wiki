@@ -32,3 +32,20 @@ To enable the library's functions and variables in your lua file, just write thi
 ```lua
 dofile( "$CONTENT_8ec0b0e1-b0ab-4f34-ae1c-59ad47c6e5ec/Scripts/Compatibility.lua" )
 ```
+
+## Create your tag file
+
+In your mods, in `Objects`, create a `tags.json`, for the syntax, it must look like this :
+```json
+{                                           //don't forget to open here
+  "tagName1" : [                            //write the tag name here
+    "00000000-0000-0000-0000-000000000000", //write the uuid of the object in the tag
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "tagName2" : [
+    "00000000-0000-0000-0000-000000000000",
+    "00000000-0000-0000-0000-000000000000",
+    "00000000-0000-0000-0000-000000000000"
+  ]
+}
+```
