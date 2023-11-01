@@ -1,4 +1,4 @@
-The Compatibility Library mod is a library that aims to allow interconnectivity between mods and allow mods to have informations that were impossible to collect before. It adds a brand new tag system like Minecraft, you can suggest and check the existing tags name in this [google folder](https://drive.google.com/drive/folders/1ZujH5DYTK7tPxhyR9ZLuF5tNTtis5KX2?usp=sharing) 
+The Compatibility Library mod is a library that aims to allow interconnectivity between mods and allow mods to have informations that were impossible to collect before. It adds a brand new tag system like Minecraft, you can suggest and check the existing tags name in this [google folder](https://drive.google.com/drive/folders/1ZujH5DYTK7tPxhyR9ZLuF5tNTtis5KX2?usp=sharing).
 
 In this page, you'll find all the info to use the Comptability Library mod.
 
