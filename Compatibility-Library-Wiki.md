@@ -35,8 +35,10 @@ dofile( "$CONTENT_8ec0b0e1-b0ab-4f34-ae1c-59ad47c6e5ec/Scripts/Compatibility.lua
 
 ## Create your tag file
 
+This will be the file in which you register the objects' tags
+
 In your mods, in `Objects`, create a `tags.json`, for the syntax, it must look like this :
-```json
+```jsonc
 {                                           //don't forget to open here
   "tagName1" : [                            //write the tag name here
     "00000000-0000-0000-0000-000000000000", //write the uuid of the object in the tag
@@ -46,6 +48,169 @@ In your mods, in `Objects`, create a `tags.json`, for the syntax, it must look l
     "00000000-0000-0000-0000-000000000000",
     "00000000-0000-0000-0000-000000000000",
     "00000000-0000-0000-0000-000000000000"
+  ]
+}
+```
+
+## Create Custom recipes 
+
+This use the same system as the Modded Craftbot Recipes gamemode ([Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=2816900681), [Github](https://github.com/QuestionableM/Modded-Craftbot-Recipes/blob/main/README.md))
+
+# Compatibility library mod's Variables
+
+All the collected data from the Compatibilty Library is stored in : `CompatLibs.localData`
+
+All the collected data is from the ModDatabase ([Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=2504530003), [Github](https://github.com/TechnologicNick/scrap-mechanic-mod-scraper))
+
+## `CompatLibs.localData.ModsIds` **[Table]**
+
+An array of the loaded mods `localId` **[String]**
+
+## `CompatLibs.localData.descriptions` **[Table]**
+
+An array of the loaded mods `descriptions` **[Table]**
+
+## `CompatLibs.localData.tags` **[Table]**
+
+An array of the loaded mods `tags` **[Table]**
+
+The Table look like this (in json format) :
+```json
+{
+  "modLocalId1" : {                                         
+    "tagName1" : [                            
+      "00000000-0000-0000-0000-000000000000", 
+      "00000000-0000-0000-0000-000000000000"
+    ],
+    "tagName2" : [
+      "00000000-0000-0000-0000-000000000000",
+      "00000000-0000-0000-0000-000000000000",
+      "00000000-0000-0000-0000-000000000000"
+    ]
+  },
+  "modLocalId2" : {                                         
+    "tagName1" : [                            
+      "00000000-0000-0000-0000-000000000000", 
+      "00000000-0000-0000-0000-000000000000"
+    ],
+    "tagName2" : [
+      "00000000-0000-0000-0000-000000000000",
+      "00000000-0000-0000-0000-000000000000",
+      "00000000-0000-0000-0000-000000000000"
+    ]
+  }
+}
+```
+
+## `CompatLibs.localData.sets` **[Table]**
+
+This database store every uuid found in the sets of local game mods.
+
+It check for all these sets :
+- `ShapeSets` in `shape`,
+- `ToolSets` in `tool`,
+- `HarvestableSets` in `harvestable`,
+- `KinematicSets` in `kinematic`,
+- `CharacterSets` in `character`,
+- `ScriptableobjectSets` in `scriptableobject`.
+
+The table looks like this in json format : 
+```json
+{
+  "setType1" : {
+    "modLocalId1" : {                                         
+      "tagName1" : [                            
+        "00000000-0000-0000-0000-000000000000", 
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "tagName2" : [
+        "00000000-0000-0000-0000-000000000000",
+        "00000000-0000-0000-0000-000000000000",
+        "00000000-0000-0000-0000-000000000000"
+      ]
+    },
+    "modLocalId2" : {                                         
+      "tagName1" : [                            
+        "00000000-0000-0000-0000-000000000000", 
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "tagName2" : [
+        "00000000-0000-0000-0000-000000000000",
+        "00000000-0000-0000-0000-000000000000",
+        "00000000-0000-0000-0000-000000000000"
+      ]
+    }
+  },
+  "setType2" : {
+    "modLocalId1" : {                                         
+      "tagName1" : [                            
+        "00000000-0000-0000-0000-000000000000", 
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "tagName2" : [
+        "00000000-0000-0000-0000-000000000000",
+        "00000000-0000-0000-0000-000000000000",
+        "00000000-0000-0000-0000-000000000000"
+      ]
+    },
+    "modLocalId2" : {                                         
+      "tagName1" : [                            
+        "00000000-0000-0000-0000-000000000000", 
+        "00000000-0000-0000-0000-000000000000"
+      ],
+      "tagName2" : [
+        "00000000-0000-0000-0000-000000000000",
+        "00000000-0000-0000-0000-000000000000",
+        "00000000-0000-0000-0000-000000000000"
+      ]
+    }
+  }
+}
+```
+
+## `CompatLibs.localData.recipes` **[Table]**
+
+Generated table of all the games recipes, this include the crafts of :
+ - the `craftbot`,
+ - the `hideout` (or trader),
+ - the `refinery`.
+
+The table looks like this in json format :
+```json
+{
+  "crafter1" : [
+    {
+      "itemId": "00000000-0000-0000-0000-000000000000",
+      "quantity": 1,
+      "craftTime": 32,
+      "ingredientList": [
+	{
+	  "quantity": 1,
+	  "itemId": "00000000-0000-0000-0000-000000000000"
+	},
+	{
+	  "quantity": 1,
+	  "itemId": "00000000-0000-0000-0000-000000000000"
+	}
+      ]
+    }
+  ],
+  "crafter2" : [
+    {
+      "itemId": "00000000-0000-0000-0000-000000000000",
+      "quantity": 1,
+      "craftTime": 32,
+      "ingredientList": [
+	{
+	  "quantity": 1,
+	  "itemId": "00000000-0000-0000-0000-000000000000"
+	},
+	{
+	  "quantity": 1,
+	  "itemId": "00000000-0000-0000-0000-000000000000"
+	}
+      ]
+    }
   ]
 }
 ```
