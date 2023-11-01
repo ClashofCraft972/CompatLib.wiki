@@ -26,4 +26,12 @@ Write this in your dependencies in `description.json` :
 "fileId" : 3055543525,
 "localId" : "8ec0b0e1-b0ab-4f34-ae1c-59ad47c6e5ec",
 "name" : "Compatibility Library"
-}```
+}
+```
+
+### Enable the library in your lua file
+
+To enable the library's functions and variables in your lua file, just write this at the start of your lua file (it could make a little lag spike) :
+```lua
+dofile( "$CONTENT_8ec0b0e1-b0ab-4f34-ae1c-59ad47c6e5ec/Scripts/Compatibility.lua" )
+```
