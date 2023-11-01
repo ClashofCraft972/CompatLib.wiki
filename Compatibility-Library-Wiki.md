@@ -1,6 +1,12 @@
 The Compatibility Library mod is a library that aims to allow interconnectivity between mods and allow mods to have informations that were impossible to collect before. It adds a brand new tag system like Minecraft, you can add and check the existing tags name here : **(met le lien après)**
 
-In this page, you'll find all the info to use the Comptability Library mod
+In this page, you'll find all the info to use the Comptability Library mod.
+
+> [!IMPORTANT]
+> In case of any problem, suggestion, message me (@ClashofCraft972) on Discord or open an [issue](https://github.com/ClashofCraft972/CompatLibs/issues).
+
+> [!NOTE]
+> All the nil uuids in this Wiki are for random uuids example (`"00000000-0000-0000-0000-000000000000"`)
 
 # How to configure your mod to enable the Compatibility Library 
 
@@ -58,9 +64,15 @@ This use the same system as the Modded Craftbot Recipes gamemode ([Steam](https:
 
 # Compatibility library mod's Variables
 
-All the collected data from the Compatibilty Library is stored in : `CompatLibs.localData`
+> [!WARNING]
+> The vanilla stuff is stored with a nil uuid (`"00000000-0000-0000-0000-000000000000"`)
 
-All the collected data is from the ModDatabase ([Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=2504530003), [Github](https://github.com/TechnologicNick/scrap-mechanic-mod-scraper))
+> [!IMPORTANT]
+> All the collected data from the Compatibilty Library is stored in : `CompatLibs.localData`
+
+> [!NOTE]
+> All the collected data is from the ModDatabase ([Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=2504530003), [Github](https://github.com/TechnologicNick/scrap-mechanic-mod-scraper))
+
 
 ## `CompatLibs.localData.ModsIds` **[Table]**
 
@@ -214,3 +226,45 @@ The table looks like this in json format :
   ]
 }
 ```
+
+# Compatibility Library's Functions
+
+## `CompatLibs.getUuidData( uuid )`
+
+Return all the data about an object in its set
+
+**Parameters :**
+ - `uuid` **[Uuid]** : The uuid of the object
+
+**Returns [table] :** All the data of an objects in its set . + 3 new infos : 
+ - `setPath` **[String]** : the path of the set 
+ - `modLocalId` **[String]** : the local Id of the mod of the object
+ - `objectType` **[String]** : The type of object (`shape`, `tool`, `harvestable`...)
+
+## `CompatLibs.getTagContent( tag )`
+
+Return all the Uuids in a tag
+
+**Parameters :**
+ - `tag` **[String]** : Name of the checked tag
+
+**Returns [table] :** An array of all the uuids **[Uuid]** in a tag
+
+## `CompatLibs.getUuidTagList( uuid )`
+
+Return all the tags that contain a uuid
+
+**Parameters :**
+ - `uuid` **[Uuid]** : The checked uuid
+
+**Returns [table] :** An array of all the tags **[String]** that contain the uuid
+
+## `CompatLibs.getUuidTagList( uuid )`
+
+Return whether a uuid is in a tag or not
+
+**Parameters :**
+ - `uuid` **[Uuid]** : The checked uuid
+ - `tag` **[String]** : The checked tag
+
+**Returns [Bool] :** If the uuid is in the tag
