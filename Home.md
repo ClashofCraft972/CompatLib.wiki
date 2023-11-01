@@ -4,3 +4,26 @@ The Compatibility Library mod is a library that aims to allow interconnectivity 
 It adds a brand new tag system like Minecraft you can add and check the existing tags name here : **(met le lien après)**
 
 In this page, you'll find all the info to use the Comptability Library mod
+
+## How to configure your mod to enable the Compatibility Library 
+
+### Add the Compatibilty library to your mod dependancy
+
+This will install automaticly the library to the player game when they use your mod.
+
+#### If you use the Mod Tool
+
+Install [`description.json`](https://github.com/ClashofCraft972/CompatLibs/blob/main/Compatibility%20Library/description.json) and put it in a folder (the name is not important but it must be in its folder alone) in your local mod folder (in `Appdata\Roaming\Scrap Mechanic\User\user_<your_id>\Mods`).
+When uploading your mod, in dependency, check the box near Compatibilty Library :
+
+![image](https://github.com/ClashofCraft972/CompatLibs/assets/56555151/b7caa257-08b5-4c03-ae26-bf576ecc7ec8)
+
+#### If you don't use the Mod Tool
+
+Write this in your dependencies in `description.json` : 
+```lua
+{
+"fileId" : 3055543525,
+"localId" : "8ec0b0e1-b0ab-4f34-ae1c-59ad47c6e5ec",
+"name" : "Compatibility Library"
+}```
