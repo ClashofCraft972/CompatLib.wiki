@@ -10,3 +10,16 @@ Install [`description.json`](https://github.com/ClashofCraft972/CompatLibs/blob/
 When uploading your mod, in dependency, check the box near Compatibilty Library :
 
 ![image](https://github.com/ClashofCraft972/CompatLibs/assets/56555151/b7caa257-08b5-4c03-ae26-bf576ecc7ec8)
+
+#### If you don't use the Mod Tool
+
+Write this in your dependencies in `description.json` : 
+```lua
+{
+"fileId" : 3055543525,
+"localId" : "8ec0b0e1-b0ab-4f34-ae1c-59ad47c6e5ec",
+"name" : "Compatibility Library"
+}```
+
+
+
