@@ -259,7 +259,7 @@ Return all the tags that contain a uuid
 
 **Returns [table] :** An array of all the tags **[String]** that contain the uuid
 
-## `CompatLibs.getUuidTagList( uuid )`
+## `CompatLibs.isUuidInTag( uuid, tag )`
 
 Return whether a uuid is in a tag or not
 
