@@ -68,21 +68,21 @@ This use the same system as the Modded Craftbot Recipes gamemode ([Steam](https:
 > The vanilla stuff is stored with a nil uuid (`"00000000-0000-0000-0000-000000000000"`)
 
 > [!IMPORTANT]
-> All the collected data from the Compatibilty Library is stored in : `CompatLibs.localData`
+> All the collected data from the Compatibilty Library is stored in : `sm.localData`
 
 > [!NOTE]
 > All the collected data is from the ModDatabase ([Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=2504530003), [Github](https://github.com/TechnologicNick/scrap-mechanic-mod-scraper))
 
 
-## `CompatLibs.localData.ModsIds` **[Table]**
+## `sm.localData.ModsIds` **[Table]**
 
 An array of the loaded mods `localId` **[String]**
 
-## `CompatLibs.localData.descriptions` **[Table]**
+## `sm.localData.descriptions` **[Table]**
 
 An array of the loaded mods `descriptions` **[Table]**
 
-## `CompatLibs.localData.tags` **[Table]**
+## `sm.localData.tags` **[Table]**
 
 An array of the loaded mods `tags` **[Table]**
 
@@ -114,7 +114,7 @@ The Table look like this (in json format) :
 }
 ```
 
-## `CompatLibs.localData.sets` **[Table]**
+## `sm.localData.sets` **[Table]**
 
 This database store every uuid found in the sets of local game mods.
 
@@ -180,12 +180,9 @@ The table looks like this in json format :
 }
 ```
 
-## `CompatLibs.localData.recipes` **[Table]**
+## `sm.localData.recipes` **[Table]**
 
-Generated table of all the games recipes, this include the crafts of :
- - the `craftbot`,
- - the `hideout` (or trader),
- - the `refinery`.
+Generated table of all the games recipes, this include the crafts of all the crafters stored in the `Crafter` tag
 
 The table looks like this in json format :
 ```json
