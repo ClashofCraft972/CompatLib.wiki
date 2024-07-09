@@ -331,5 +331,25 @@ Return whether a uuid is in a tag or not
  - **[Table]** : The data of the uuid in the tag
 
 ## CompatLibs.addTemporaryPart( uuid, ModID, setPath, type, tags )
-> !NOTE
-> This is used if you need to have the part in `sm.localData.set` before it 
+> [!NOTE]
+> This is used if you need to have the part in `sm.localData.set` and `sm.localData.tags` before the [ModDatabase](https://steamcommunity.com/sharedfiles/filedetails/?id=2504530003) detects you newer blocks (so before you update your mod on Steam)
+
+**Parameters :**
+ - `uuid` **[Uuid]** or **[String]** : The added uuid
+ - `ModID` **[String]** : The local ID of your mod
+ - `setPath` **[String]** : The path to your object path from your mod rootfolder (so path are like `/Objects/Database/shapeset.json`)
+ - `type` **[String]** : The type of object your object is (so like `shape`, `tool`, `block` and so on)
+ - `tags` **[Table]** : The table of your objects tags with their tag data
+
+## `CompatLibs.setUvFrame( Shape, UvFrame, glowMultiplier )`
+> [!IMPORTANT]
+> All the next functions should be used from a part connected to a pipe system
+> [!NOTE]
+> This function is not really reliable at the current state of the game / library (if you have any idea tell me please)
+
+Is used to control the color and the glow of a given pipe in a chest system.
+
+**Parameters : **
+ - `Shape` **[Shape]** : The pipe
+ - `UvFrame` **[Int]** : Index of the color frame (0 : black, 1 : red, 2 : blue, 3 : green)
+ - `glowMultiplier` **[Number]** : How the pipe glowy iw ( from 0.0 to 1.0)
