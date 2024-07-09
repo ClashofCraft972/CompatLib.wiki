@@ -39,7 +39,7 @@ To enable the library's functions and variables in your lua file, just write thi
 dofile( "$CONTENT_8ec0b0e1-b0ab-4f34-ae1c-59ad47c6e5ec/Scripts/Compatibility.lua" )
 ```
 
-To enable all the `sm.gameData` variables and the linked functions (like `CompatLibs.playPipeTransferEffect()`), write the next 3 lines of code at the start of your `ShapeClass.server_onFixedUpdate()` :
+To enable all the `sm.gameData` variables and the linked functions (like `CompatLibs.playPipeTransferEffect()`), write the next 3 lines of code at the start of your `ShapeClass.server_onFixedUpdate()` and all the pipe system data will be stored in `self.pipeNetwork` :
 ```lua
 if self.shape:getBody():hasChanged(sm.game.getCurrentTick()-1) or self.pipeNetwork == nil or next(self.pipeNetwork) == nil then
 	CompatLibs.PipeNetwork_onBodyChange( self )
@@ -298,7 +298,7 @@ Return all the data about an object in its set
 **Parameters :**
  - `uuid` **[Uuid]** or [String] : The uuid of the object
 
-**Returns [table] :** All the data of an objects in its set . + all the data about the part in `sm.localData.set`.
+**Returns [table] :** All the data of an objects in its set + all the data about the part in `sm.localData.set`.
 
 ## `CompatLibs.getTagContent( tag )`
 
@@ -341,16 +341,55 @@ Return whether a uuid is in a tag or not
  - `type` **[String]** : The type of object your object is (so like `shape`, `tool`, `block` and so on)
  - `tags` **[Table]** : The table of your objects tags with their tag data
 
-## `CompatLibs.setUvFrame( Shape, UvFrame, glowMultiplier )`
+## `CompatLibs.setUvFrame( Shape, UvFrame, glowMultiplier )` **SERVER-SIDE**
 > [!IMPORTANT]
-> All the next functions should be used from a part connected to a pipe system
+> All the next functions should be used from a part connected to a pipe system and should be on **SERVER SIDE**
 
 > [!NOTE]
 > This function is not really reliable at the current state of the game / library (if you have any idea tell me please)
 
-Is used to control the color and the glow of a given pipe in a chest system.
+Is used to control the color and the glow of a given pipe in a pipe system.
 
-**Parameters : **
+**Parameters :**
  - `Shape` **[Shape]** : The pipe
  - `UvFrame` **[Int]** : Index of the color frame (0 : black, 1 : red, 2 : blue, 3 : green)
  - `glowMultiplier` **[Number]** : How the pipe glowy iw ( from 0.0 to 1.0)
+
+## `CompatLibs.BuildPipeNetwork( Shape )` **SERVER-SIDE**
+> [!NOTE]
+> If you use a part on the pipe system you are building use `CompatLibs.PipeNetwork_onBodyChange()` to prevent lag issues
+
+Build the pipe system around a given shape (like in `sm.gameData.pipeNetworks`)
+
+**Parameters :**
+ - `Shape` **[Shape]** : The shape we want the pipe system of.
+
+**Returns [Table] :** The pipe network
+
+## `CompatLibs.PipeNetwork_onBodyChange( self )` **SERVER-SIDE**
+> [!NOTE]
+> Use this function as showed at the start of the wiki
+
+This function is useful to keep the pipe system updated, and prevent lag issues because it calculate the pipe system just one time per pipe system other than one time per part.
+All the informations about the pipe system are automaticly stored in `self.pipeNetwork`
+
+**Returns [Table] :** The pipe network
+
+## `CompatLibs.getShape( self, container )` **SERVER-SIDE**
+> [!WARNING]
+> You need to call this function from a part that is connected to same pipe network as the container 
+
+**Parameters :**
+ - `container` **[Container]** : The container we search the shape that is attached to
+
+**Returns [Shape] :** The searched shape
+
+## `CompatLibs.playPipeTransferEffect( self, ShapeA, ShapeB, uuid )` **SERVER-SIDE**
+> [!WARNING]
+> You need to call this function from a part that is connected to same pipe network as the other shapes
+This function creates the effect of a part moving through a pipe like the vanilla one from point A to B.
+
+**Parameters :**
+ - `ShapeA` **[Shape]** or **[Container]** : The start point
+ - `ShapeB` **[Shape]** or **[Container]** : The end point
+ - `uuid` **[Uuid]** : The uuid of the parts showed in the pipe
