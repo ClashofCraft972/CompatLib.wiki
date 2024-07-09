@@ -296,12 +296,9 @@ Here is how the table looks in the lua format :
 Return all the data about an object in its set
 
 **Parameters :**
- - `uuid` **[Uuid]** : The uuid of the object
+ - `uuid` **[Uuid]** or [String] : The uuid of the object
 
-**Returns [table] :** All the data of an objects in its set . + 3 new infos : 
- - `setPath` **[String]** : the path of the set 
- - `modLocalId` **[String]** : the local Id of the mod of the object
- - `objectType` **[String]** : The type of object (`shape`, `tool`, `harvestable`...)
+**Returns [table] :** All the data of an objects in its set . + all the data about the part in `sm.localData.set`.
 
 ## `CompatLibs.getTagContent( tag )`
 
@@ -310,23 +307,29 @@ Return all the Uuids in a tag
 **Parameters :**
  - `tag` **[String]** : Name of the checked tag
 
-**Returns [table] :** An array of all the uuids **[Uuid]** in a tag
+**Returns [Table] :** An array of all the uuids **[String]** in a tag with their tag data
 
 ## `CompatLibs.getUuidTagList( uuid )`
 
 Return all the tags that contain a uuid
 
 **Parameters :**
- - `uuid` **[Uuid]** : The checked uuid
+ - `uuid` **[Uuid]** or **[String]** : The checked uuid
 
-**Returns [table] :** An array of all the tags **[String]** that contain the uuid
+**Returns [table] :** An array of all the tags **[String]** that contain the uuid with their tag data
 
 ## `CompatLibs.isUuidInTag( uuid, tag )`
 
 Return whether a uuid is in a tag or not
 
 **Parameters :**
- - `uuid` **[Uuid]** : The checked uuid
+ - `uuid` **[Uuid]** or **[String]** : The checked uuid
  - `tag` **[String]** : The checked tag
 
-**Returns [Bool] :** If the uuid is in the tag
+**Returns :** 
+ - **[Bool]** : If the uuid is in the tag
+ - **[Table]** : The data of the uuid in the tag
+
+## CompatLibs.addTemporaryPart( uuid, ModID, setPath, type, tags )
+> !NOTE
+> This is used if you need to have the part in `sm.localData.set` before it 
