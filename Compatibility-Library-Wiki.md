@@ -254,8 +254,8 @@ The table looks like this in json format :
 
 ## `sm.gameData.pipeNetworks` **[Table]**
 
-This table is used to store all the informations about the pipe systems in each bodies : 
-
+This table is used to store all the informations about the pipe systems in each bodies, it also prevent a lot of lag issues, the pipe system is just called once per pipe systems other then once per PARTS connected to the pipe system (crafters, vacuumpipes and others) when the body is updated (it's one of the things that causes enormous lag spike on big bases).
+So here is how the table looks like :
 ```lua
 {
     {<Body>, id = 1} = {
