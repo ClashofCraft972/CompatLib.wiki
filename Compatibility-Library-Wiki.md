@@ -130,7 +130,7 @@ The Table look like this (in json format) :
 }
 ```
 
-## `sm.localData.sets` **[Table]**
+## `sm.localData.set` **[Table]**
 
 This database store every uuid found in the sets of local game mods.
 
@@ -145,7 +145,23 @@ It check for all these sets :
 The table looks like this in json format : 
 ```json
 {
-  
+	"04733746-4090-4d63-aff1-47dafae506fd" : 
+	{
+		"ModID" : "00000000-0000-0000-0000-000000000000",
+		"setPath" : "$SURVIVAL_DATA/Objects/Database/ShapeSets/warehouse.json",
+		"type" : "shape"
+	},
+	"04761b4a-a83e-4736-b565-120bc776edb2" : 
+	{
+		"ModID" : "00000000-0000-0000-0000-000000000000",
+		"setPath" : "$SURVIVAL_DATA/Character/CharacterSets/robots.json",
+		"tags" : 
+		{
+			"AggroUnit" : null,
+			"BotUnit" : null
+		},
+		"type" : "character"
+	},
 }
 ```
 
