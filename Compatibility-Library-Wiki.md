@@ -172,42 +172,132 @@ Generated table of all the games recipes, this include the crafts of all the cra
 The table looks like this in json format :
 ```json
 {
-  "crafter1" : [
-    {
-      "itemId": "00000000-0000-0000-0000-000000000000",
-      "quantity": 1,
-      "craftTime": 32,
-      "ingredientList": [
-	{
-	  "quantity": 1,
-	  "itemId": "00000000-0000-0000-0000-000000000000"
-	},
-	{
-	  "quantity": 1,
-	  "itemId": "00000000-0000-0000-0000-000000000000"
-	}
-      ]
-    }
-  ],
-  "crafter2" : [
-    {
-      "itemId": "00000000-0000-0000-0000-000000000000",
-      "quantity": 1,
-      "craftTime": 32,
-      "ingredientList": [
-	{
-	  "quantity": 1,
-	  "itemId": "00000000-0000-0000-0000-000000000000"
-	},
-	{
-	  "quantity": 1,
-	  "itemId": "00000000-0000-0000-0000-000000000000"
-	}
-      ]
-    }
-  ]
+  	"cookbot" : 
+	[
+		
+		{
+			"craftTime" : 10.0,
+			"ingredientList" : 
+			[
+				
+				{
+					"itemId" : "fb0f128c-e607-4c52-9c25-f44dfd2dd95e",
+					"quantity" : 1.0
+				},
+				
+				{
+					"itemId" : "2c4a2633-153a-4800-ba3d-2ac0d993b9c8",
+					"quantity" : 2.0
+				},
+				
+				{
+					"itemId" : "bfcfac34-db0f-42d6-bd0c-74a7a5c95e82",
+					"quantity" : 2.0
+				},
+				
+				{
+					"itemId" : "6d92d8e7-25e9-4698-b83d-a64dc97978c8",
+					"quantity" : 1.0
+				}
+			],
+			"itemId" : "54d84731-d9ec-435d-bc9d-d48e0763b1bf",
+			"quantity" : 1.0
+		},
+		{
+			"craftTime" : 24.0,
+			"ingredientList" : 
+			[
+				
+				{
+					"itemId" : "fb0f128c-e607-4c52-9c25-f44dfd2dd95e",
+					"quantity" : 1.0
+				},
+				
+				{
+					"itemId" : "2c4a2633-153a-4800-ba3d-2ac0d993b9c8",
+					"quantity" : 2.0
+				},
+				
+				{
+					"itemId" : "4ce00048-f735-4fab-b978-5f405e60f48f",
+					"quantity" : 1.0
+				},
+				
+				{
+					"itemId" : "6d92d8e7-25e9-4698-b83d-a64dc97978c8",
+					"quantity" : 1.0
+				}
+			],
+			"itemId" : "e243f642-6934-42bb-8cdd-f8ff1704d411",
+			"quantity" : 1.0
+		}
+	],
+	"craftbot" : 
+	[
+		
+		{
+			"craftTime" : 32.0,
+			"ingredientList" : 
+			[
+				
+				{
+					"itemId" : "1f7ac0bb-ad45-4246-9817-59bdf7f7ab39",
+					"quantity" : 10.0
+				},
+				
+				{
+					"itemId" : "f152e4df-bc40-44fb-8d20-3b3ff70cdfe3",
+					"quantity" : 2.0
+				}
+			],
+			"itemId" : "8c7efc37-cd7c-4262-976e-39585f8527bf",
+			"quantity" : 1.0
+		},
+		{
+			"craftTime" : 32.0,
+			"ingredientList" : 
+			[
+				
+				{
+					"itemId" : "8aedf6c2-94e1-4506-89d4-a0227c552f1e",
+					"quantity" : 10.0
+				},
+				
+				{
+					"itemId" : "5f41af56-df4c-4837-9b3c-10781335757f",
+					"quantity" : 5.0
+				},
+				
+				{
+					"itemId" : "5530e6a0-4748-4926-b134-50ca9ecb9dcf",
+					"quantity" : 3.0
+				}
+			],
+			"itemId" : "c60b9627-fc2b-4319-97c5-05921cb976c6",
+			"quantity" : 1.0
+		},
+	]
 }
 ```
+
+## `sm.gameData.pipeNetworks` **[table]**
+
+This table is used to store all the informations about the pipe systems in each bodies : 
+
+```lua
+{
+    {<Body>, id = 1} = {
+        {
+            tick = 574093, 
+            shapes = { {<Shape>, id = 28}, {<Shape>, id = 17}, {<Shape>, id = 16}, {<Shape>, id = 13} }, 
+            tags = {
+                VacuumPipe = {{<Shape>, id = 12} = {}, {<Shape>, id = 30} = {}, }, 
+                Container = {{<Shape>, id = 28} = {indexes = {0}}, {<Shape>, id = 85} = {indexes = {0}}, {<Shape>, id = 95} = {indexes = {0}}, {<Shape>, id = 6} = {indexes = {0}}, {<Shape>, id = 9} = {indexes = {0}}}}, 
+            containers = {{<Container>, id = 21}, {<Container>, id = 3}, {<Container>, id = 24}, {<Container>, id = 4}, {<Container>, id = 25}}, 
+            interactables = {{<Interactable>, id = 19}, {<Interactable>, id = 12}, {<Interactable>, id = 11}, {<Interactable>, id = 8}, }
+        }
+    }
+}```
 
 # Compatibility Library's Functions
 
