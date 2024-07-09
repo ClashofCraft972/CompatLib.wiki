@@ -344,6 +344,7 @@ Return whether a uuid is in a tag or not
 ## `CompatLibs.setUvFrame( Shape, UvFrame, glowMultiplier )`
 > [!IMPORTANT]
 > All the next functions should be used from a part connected to a pipe system
+
 > [!NOTE]
 > This function is not really reliable at the current state of the game / library (if you have any idea tell me please)
 
