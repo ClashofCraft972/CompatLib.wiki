@@ -202,34 +202,6 @@ The table looks like this in json format :
 			],
 			"itemId" : "54d84731-d9ec-435d-bc9d-d48e0763b1bf",
 			"quantity" : 1.0
-		},
-		{
-			"craftTime" : 24.0,
-			"ingredientList" : 
-			[
-				
-				{
-					"itemId" : "fb0f128c-e607-4c52-9c25-f44dfd2dd95e",
-					"quantity" : 1.0
-				},
-				
-				{
-					"itemId" : "2c4a2633-153a-4800-ba3d-2ac0d993b9c8",
-					"quantity" : 2.0
-				},
-				
-				{
-					"itemId" : "4ce00048-f735-4fab-b978-5f405e60f48f",
-					"quantity" : 1.0
-				},
-				
-				{
-					"itemId" : "6d92d8e7-25e9-4698-b83d-a64dc97978c8",
-					"quantity" : 1.0
-				}
-			],
-			"itemId" : "e243f642-6934-42bb-8cdd-f8ff1704d411",
-			"quantity" : 1.0
 		}
 	],
 	"craftbot" : 
@@ -297,7 +269,8 @@ This table is used to store all the informations about the pipe systems in each 
             interactables = {{<Interactable>, id = 19}, {<Interactable>, id = 12}, {<Interactable>, id = 11}, {<Interactable>, id = 8}, }
         }
     }
-}```
+}
+```
 
 # Compatibility Library's Functions
 
