@@ -252,7 +252,7 @@ The table looks like this in json format :
 }
 ```
 
-## `sm.gameData.pipeNetworks` **[table]**
+## `sm.gameData.pipeNetworks` **[Table]**
 
 This table is used to store all the informations about the pipe systems in each bodies : 
 
@@ -269,6 +269,23 @@ This table is used to store all the informations about the pipe systems in each 
             interactables = {{<Interactable>, id = 19}, {<Interactable>, id = 12}, {<Interactable>, id = 11}, {<Interactable>, id = 8}, }
         }
     }
+}
+```
+
+## `sm.gameData.pipePath` [Table]
+
+Table of all the path already taken by the `CompatLibs.playPipeTransferEffect()` function to prevent new pipe path calculus that take a lot of memory.
+Here is how the table looks in the lua format :
+```lua
+{
+    {<Body>, id = 1} = {
+        [85006] = { -- = (startShape:getId()*1000 + endShape:getId())
+            tick = 601760, 
+            path = {
+                {<Shape>, id = 85}, {<Shape>, id = 32}, {<Shape>, id = 31}, {<Shape>, id = 30}, {<Shape>, id = 6}}
+            }
+        }, 
+    tool = {<Tool>, id = 6}
 }
 ```
 
