@@ -51,7 +51,7 @@ end
 This will be the file in which you register the objects' tags
 
 In your mods, in `Objects`, create a `tags.json`, for the syntax, it must look like this :
-```jsonc
+```json
 {
     "Crafter" :{
         "2af00456-b22e-4743-b338-a91934aba7c5": {"recipe" : "cookbot"},
