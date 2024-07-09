@@ -39,6 +39,13 @@ To enable the library's functions and variables in your lua file, just write thi
 dofile( "$CONTENT_8ec0b0e1-b0ab-4f34-ae1c-59ad47c6e5ec/Scripts/Compatibility.lua" )
 ```
 
+To enable all the `sm.gameData` variables and the linked functions (like `CompatLibs.playPipeTransferEffect()`), write the next 3 lines of code at the start of your `ShapeClass.server_onFixedUpdate()` :
+```lua
+if self.shape:getBody():hasChanged(sm.game.getCurrentTick()-1) or self.pipeNetwork == nil or next(self.pipeNetwork) == nil then
+	CompatLibs.PipeNetwork_onBodyChange( self )
+end
+```
+
 ## Create your tag file
 
 This will be the file in which you register the objects' tags
