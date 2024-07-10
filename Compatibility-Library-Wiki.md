@@ -157,8 +157,8 @@ The table looks like this in json format :
 		"setPath" : "$SURVIVAL_DATA/Character/CharacterSets/robots.json",
 		"tags" : 
 		{
-			"AggroUnit" : null,
-			"BotUnit" : null
+			"AggroUnit" : {},
+			"BotUnit" : {}
 		},
 		"type" : "character"
 	}
