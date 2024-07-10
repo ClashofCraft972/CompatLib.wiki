@@ -375,11 +375,13 @@ All the informations about the pipe system are automaticly stored in `self.pipeN
 
 **Returns [Table] :** The pipe network
 
-## `CompatLibs.getShape( self, container )` **SERVER-SIDE**
-> [!WARNING]
-> You need to call this function from a part that is connected to same pipe network as the container 
+## `CompatLibs.getShape( ShapeArray , container )` **SERVER-SIDE**
+
+This function return the shape linked to a container from an array of shape (including the researched one).
+This could be useful in a pipe network
 
 **Parameters :**
+ - `ShapeArray` **[Table]** : Array of shapes **[Shape]** in which is the researched shape
  - `container` **[Container]** : The container we search the shape that is attached to
 
 **Returns [Shape] :** The searched shape
