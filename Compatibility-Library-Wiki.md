@@ -72,7 +72,7 @@ In your mods, in `Objects`, create a `tags.json`, for the syntax, it must look l
         "8984bdbf-521e-4eed-b3c4-2b5e287eb879": {},
         "c8bfb8f3-7efc-49ac-875a-eb85ac0614db": {},
         "9f4fde94-312f-4417-b13b-84029c5d6b52": {}
-    },
+    }
 }
 ```
 
@@ -126,7 +126,7 @@ The Table look like this (in json format) :
         "8984bdbf-521e-4eed-b3c4-2b5e287eb879": {},
         "c8bfb8f3-7efc-49ac-875a-eb85ac0614db": {},
         "9f4fde94-312f-4417-b13b-84029c5d6b52": {}
-    },
+    }
 }
 ```
 
@@ -161,7 +161,7 @@ The table looks like this in json format :
 			"BotUnit" : null
 		},
 		"type" : "character"
-	},
+	}
 }
 ```
 
@@ -247,7 +247,7 @@ The table looks like this in json format :
 			],
 			"itemId" : "c60b9627-fc2b-4319-97c5-05921cb976c6",
 			"quantity" : 1.0
-		},
+		}
 	]
 }
 ```
@@ -263,10 +263,10 @@ So here is how the table looks like :
             tick = 574093, 
             shapes = { {<Shape>, id = 28}, {<Shape>, id = 17}, {<Shape>, id = 16}, {<Shape>, id = 13} }, 
             tags = {
-                VacuumPipe = {{<Shape>, id = 12} = {}, {<Shape>, id = 30} = {}, }, 
+                VacuumPipe = {{<Shape>, id = 12} = {}, {<Shape>, id = 30} = {} }, 
                 Container = {{<Shape>, id = 28} = {indexes = {0}}, {<Shape>, id = 85} = {indexes = {0}}, {<Shape>, id = 95} = {indexes = {0}}, {<Shape>, id = 6} = {indexes = {0}}, {<Shape>, id = 9} = {indexes = {0}}}}, 
             containers = {{<Container>, id = 21}, {<Container>, id = 3}, {<Container>, id = 24}, {<Container>, id = 4}, {<Container>, id = 25}}, 
-            interactables = {{<Interactable>, id = 19}, {<Interactable>, id = 12}, {<Interactable>, id = 11}, {<Interactable>, id = 8}, }
+            interactables = {{<Interactable>, id = 19}, {<Interactable>, id = 12}, {<Interactable>, id = 11}, {<Interactable>, id = 8} }
         }
     }
 }
