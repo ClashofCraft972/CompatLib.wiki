@@ -343,7 +343,7 @@ Return whether a uuid is in a tag or not
 
 ## `CompatLibs.setUvFrame( Shape, UvFrame, glowMultiplier )` **SERVER-SIDE**
 > [!IMPORTANT]
-> All the next functions should be used from a part connected to a pipe system and should be on **SERVER SIDE**
+> All the next functions should be on **SERVER SIDE**
 
 > [!NOTE]
 > This function is not really reliable at the current state of the game / library (if you have any idea tell me please)
@@ -368,7 +368,7 @@ Build the pipe system around a given shape (like in `sm.gameData.pipeNetworks`)
 
 ## `CompatLibs.PipeNetwork_onBodyChange( self )` **SERVER-SIDE**
 > [!NOTE]
-> Use this function as showed at the start of the wiki
+> Use this function as shown at the start of the wiki
 
 This function is useful to keep the pipe system updated, and prevent lag issues because it calculate the pipe system just one time per pipe system other than one time per part.
 All the informations about the pipe system are automaticly stored in `self.pipeNetwork`
@@ -386,12 +386,12 @@ This could be useful in a pipe network
 
 **Returns [Shape] :** The searched shape
 
-## `CompatLibs.playPipeTransferEffect( self, ShapeA, ShapeB, uuid )` **SERVER-SIDE**
-> [!WARNING]
-> You need to call this function from a part that is connected to same pipe network as the other shapes
+## `CompatLibs.playPipeTransferEffect( shapeArray, ShapeA, ShapeB, uuid )` **SERVER-SIDE**
+
 This function creates the effect of a part moving through a pipe like the vanilla one from point A to B.
 
 **Parameters :**
+ - `ShapeArray` **[Table]** : Array of shapes **[Shape]** connected by pipes were `ShapeA` and `ShapeB` are registered
  - `ShapeA` **[Shape]** or **[Container]** : The start point
  - `ShapeB` **[Shape]** or **[Container]** : The end point
  - `uuid` **[Uuid]** : The uuid of the parts showed in the pipe
