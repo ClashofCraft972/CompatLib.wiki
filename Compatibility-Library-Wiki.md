@@ -4,7 +4,7 @@ In this page, you'll find all the info to use the Comptability Library mod.
 
 > [!IMPORTANT]
 > **For now, this mod is NOT updated for 1.0 due to problems created by Axolot and issues with the ModDatabase (a dependancy)**
-> In case of any problem, suggestion, message me (@_1g__) on Discord or open an [issue](https://github.com/ClashofCraft972/CompatLibs/issues).
+> In case of any problem, suggestion, message me (@\_1g\_\_) on Discord or open an [issue](https://github.com/ClashofCraft972/CompatLibs/issues).
 
 # How to configure your mod to enable the Compatibility Library 
 
@@ -57,7 +57,9 @@ In your mods, Create the `Compatlib` repository, create a `tags.json`, for the s
 
 This use the same system as QM's Modded Craftbot Recipes gamemode ([Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=2816900681), [Github](https://github.com/QuestionableM/Modded-Craftbot-Recipes/blob/main/README.md))
 
-## For custom connection type and 
+## For custom connection type and others _(the list my be longer soon)_
+
+
 
 # Compatibility library mod's Variables
 
