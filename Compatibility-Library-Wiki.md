@@ -246,7 +246,7 @@ A table with all the attributes given by the `misc.json` data under the `connect
 
 ## `CompatLibs.getUuidData( uuid )`
 
-Return all the data about an object in its set
+Returns all the data about an object in its set
 
 **Parameters :**
  - `uuid` **[Uuid]** or [String] : The uuid of the object
@@ -255,7 +255,7 @@ Return all the data about an object in its set
 
 ## `CompatLibs.getTagContent( tag )`
 
-Return all the Uuids in a tag
+Returns all the Uuids in a tag
 
 **Parameters :**
  - `tag` **[String]** : Name of the checked tag
@@ -264,7 +264,7 @@ Return all the Uuids in a tag
 
 ## `CompatLibs.getUuidTagList( uuid )`
 
-Return all the tags that contain a uuid
+Returns all the tags that contain a uuid
 
 **Parameters :**
  - `uuid` **[Uuid]** or **[String]** : The checked uuid
@@ -273,7 +273,7 @@ Return all the tags that contain a uuid
 
 ## `CompatLibs.isUuidInTag( uuid, tag )`
 
-Return whether a uuid is in a tag or not
+Returns whether a uuid is in a tag or not
 
 **Parameters :**
  - `uuid` **[Uuid]** or **[String]** : The checked uuid
