@@ -242,6 +242,7 @@ The table looks like this in json format :
 
 A table with all the attributes given by the `misc.json` data under the `connectionTypes` key
 
+
 # Compatibility Library's Functions
 
 ## `CompatLibs.getUuidData( uuid )`
@@ -249,7 +250,7 @@ A table with all the attributes given by the `misc.json` data under the `connect
 Returns all the data about an object in its set
 
 **Parameters :**
- - `uuid` **[Uuid]** or [String] : The uuid of the object
+ - `uuid` **[Uuid]** or **[String]** : The uuid of the object
 
 **Returns [table] :** All the data of an objects in its set + all the data about the part in `sm.localData.set`.
 
@@ -285,4 +286,4 @@ Returns whether a uuid is in a tag or not
 
 ## CompatLibs.addTemporaryPart( uuid, ModID, setPath, type, tags )
 > [!NOTE]
-> This is used if you need to have the part in `sm.localData.set` and `sm.localData.tags` before the [ModDatabase](https://steamcommunity.com/sharedfiles/filedetails/?id=2504530003) detects you newer blocks (so before you update your mod on Steam)
+> This is used if you need to have the part in `sm.localData.set` and `sm.localData.tags` before the [ModDatabase](https://steamcommunity.com/sharedfiles/filedetails/?id=2504530003) detects you newer objects (so before you update your mod on Steam)
