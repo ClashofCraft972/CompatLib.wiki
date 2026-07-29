@@ -59,15 +59,24 @@ This use the same system as QM's Modded Craftbot Recipes gamemode ([Steam](https
 
 ## For custom connection type and others _(the list my be longer soon)_
 
-
+In your mods, Create the `Compatlib` repository, create a `misc.json`, for the syntax, it must look like this :
+```json
+{
+    "connectionTypes":{
+        "gasoline" : { "consume" : "d4d68946-aa03-4b8f-b1af-96b81ad4e305"},
+        "electricity" : { "consume" : "910a7f2c-52b0-46eb-8873-ad13255539af"},
+        "ammo" : { "consume" : "bfcfac34-db0f-42d6-bd0c-74a7a5c95e82"},
+        "water" : { "consume" : "869d4736-289a-4952-96cd-8a40117a2d28"}
+        }
+}
+```
 
 # Compatibility library mod's Variables
 
 > [!WARNING]
-> The vanilla stuff is stored with a nil uuid (`"00000000-0000-0000-0000-000000000000"`)
-
-> [!IMPORTANT]
-> All the collected data from the Compatibilty Library is stored in : `sm.localData`
+> The creative related content is stored with a nil uuid (`"00000000-0000-0000-0000-000000000000"`)
+> The survival related content is stored with this uuid (`"00000000-0000-0000-0000-000000000001"`)
+> The challenge related content is stored with this uuid (`"00000000-0000-0000-0000-000000000002"`)
 
 > [!NOTE]
 > All the collected data is from the ModDatabase ([Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=2504530003), [Github](https://github.com/TechnologicNick/scrap-mechanic-mod-scraper))
@@ -76,10 +85,6 @@ This use the same system as QM's Modded Craftbot Recipes gamemode ([Steam](https
 ## `sm.localData.ModsIds` **[Table]**
 
 An array of the loaded mods `localId` **[String]**
-
-## `sm.localData.descriptions` **[Table]**
-
-An array of the loaded mods `descriptions` **[Table]**
 
 ## `sm.localData.tags` **[Table]**
 
@@ -233,42 +238,9 @@ The table looks like this in json format :
 }
 ```
 
-## `sm.gameData.pipeNetworks` **[Table]**
+## sm.interactable.connectionData
 
-This table is used to store all the informations about the pipe systems in each bodies, it also prevent a lot of lag issues, the pipe system is just called once per pipe systems other then once per PARTS connected to the pipe system (crafters, vacuumpipes and others) when the body is updated (it's one of the things that causes enormous lag spike on big bases).
-So here is how the table looks like :
-```lua
-{
-    {<Body>, id = 1} = {
-        {
-            tick = 574093, 
-            shapes = { {<Shape>, id = 28}, {<Shape>, id = 17}, {<Shape>, id = 16}, {<Shape>, id = 13} }, 
-            tags = {
-                VacuumPipe = {{<Shape>, id = 12} = {}, {<Shape>, id = 30} = {} }, 
-                Container = {{<Shape>, id = 28} = {indexes = {0}}, {<Shape>, id = 85} = {indexes = {0}}, {<Shape>, id = 95} = {indexes = {0}}, {<Shape>, id = 6} = {indexes = {0}}, {<Shape>, id = 9} = {indexes = {0}}}}, 
-            containers = {{<Container>, id = 21}, {<Container>, id = 3}, {<Container>, id = 24}, {<Container>, id = 4}, {<Container>, id = 25}}, 
-            interactables = {{<Interactable>, id = 19}, {<Interactable>, id = 12}, {<Interactable>, id = 11}, {<Interactable>, id = 8} }
-        }
-    }
-}
-```
-
-## `sm.gameData.pipePath` [Table]
-
-Table of all the path already taken by the `CompatLibs.playPipeTransferEffect()` function to prevent new pipe path calculus that take a lot of memory.
-Here is how the table looks in the lua format :
-```lua
-{
-    {<Body>, id = 1} = {
-        [85006] = { -- = (startShape:getId()*1000 + endShape:getId())
-            tick = 601760, 
-            path = {
-                {<Shape>, id = 85}, {<Shape>, id = 32}, {<Shape>, id = 31}, {<Shape>, id = 30}, {<Shape>, id = 6}}
-            }
-        }, 
-    tool = {<Tool>, id = 6}
-}
-```
+A table with all the attributes given by the `misc.json` data under the `connectionTypes` key
 
 # Compatibility Library's Functions
 
@@ -314,65 +286,3 @@ Return whether a uuid is in a tag or not
 ## CompatLibs.addTemporaryPart( uuid, ModID, setPath, type, tags )
 > [!NOTE]
 > This is used if you need to have the part in `sm.localData.set` and `sm.localData.tags` before the [ModDatabase](https://steamcommunity.com/sharedfiles/filedetails/?id=2504530003) detects you newer blocks (so before you update your mod on Steam)
-
-**Parameters :**
- - `uuid` **[Uuid]** or **[String]** : The added uuid
- - `ModID` **[String]** : The local ID of your mod
- - `setPath` **[String]** : The path to your object path from your mod rootfolder (so path are like `/Objects/Database/shapeset.json`)
- - `type` **[String]** : The type of object your object is (so like `shape`, `tool`, `block` and so on)
- - `tags` **[Table]** : The table of your objects tags with their tag data
-
-## `CompatLibs.setUvFrame( Shape, UvFrame, glowMultiplier )` **SERVER-SIDE**
-> [!IMPORTANT]
-> All the next functions should be on **SERVER SIDE**
-
-> [!NOTE]
-> This function is not really reliable at the current state of the game / library (if you have any idea tell me please)
-
-Is used to control the color and the glow of a given pipe in a pipe system.
-
-**Parameters :**
- - `Shape` **[Shape]** : The pipe
- - `UvFrame` **[Int]** : Index of the color frame (0 : black, 1 : red, 2 : blue, 3 : green)
- - `glowMultiplier` **[Number]** : How the pipe glowy iw ( from 0.0 to 1.0)
-
-## `CompatLibs.BuildPipeNetwork( Shape )` **SERVER-SIDE**
-> [!NOTE]
-> If you use a part on the pipe system you are building use `CompatLibs.PipeNetwork_onBodyChange()` to prevent lag issues
-
-Build the pipe system around a given shape (like in `sm.gameData.pipeNetworks`)
-
-**Parameters :**
- - `Shape` **[Shape]** : The shape we want the pipe system of.
-
-**Returns [Table] :** The pipe network
-
-## `CompatLibs.PipeNetwork_onBodyChange( self )` **SERVER-SIDE**
-> [!NOTE]
-> Use this function as shown at the start of the wiki
-
-This function is useful to keep the pipe system updated, and prevent lag issues because it calculate the pipe system just one time per pipe system other than one time per part.
-All the informations about the pipe system are automaticly stored in `self.pipeNetwork`
-
-**Returns [Table] :** The pipe network
-
-## `CompatLibs.getShape( ShapeArray , container )` **SERVER-SIDE**
-
-This function return the shape linked to a container from an array of shape (including the researched one).
-This could be useful in a pipe network
-
-**Parameters :**
- - `ShapeArray` **[Table]** : Array of shapes **[Shape]** in which is the researched shape
- - `container` **[Container]** : The container we search the shape that is attached to
-
-**Returns [Shape] :** The searched shape
-
-## `CompatLibs.playPipeTransferEffect( shapeArray, ShapeA, ShapeB, uuid )` **SERVER-SIDE**
-
-This function creates the effect of a part moving through a pipe like the vanilla one from point A to B.
-
-**Parameters :**
- - `ShapeArray` **[Table]** : Array of shapes **[Shape]** connected by pipes were `ShapeA` and `ShapeB` are registered
- - `ShapeA` **[Shape]** or **[Container]** : The start point
- - `ShapeB` **[Shape]** or **[Container]** : The end point
- - `uuid` **[Uuid]** : The uuid of the parts showed in the pipe
