@@ -2,10 +2,6 @@ The Compatibility Library mod is a library that aims to allow interconnectivity 
 
 In this page, you'll find all the info to use the Comptability Library mod.
 
-> [!IMPORTANT]
-> **For now, this mod is NOT updated for 1.0 due to problems created by Axolot and issues with the ModDatabase (a dependancy)**
-> In case of any problem, suggestion, message me (@\_1g\_\_) on Discord or open an [issue](https://github.com/ClashofCraft972/CompatLibs/issues).
-
 # How to configure your mod to enable the Compatibility Library 
 
 ## Add the Compatibilty library to your mod dependancy
