@@ -280,6 +280,6 @@ Returns whether a uuid is in a tag or not
  - **[Bool]** : If the uuid is in the tag
  - **[Table]** : The data of the uuid in the tag
 
-## CompatLibs.addTemporaryPart( uuid, ModID, setPath, type, tags )
+## `CompatLibs.addTemporaryPart( uuid, ModID, setPath, type, tags )`
 > [!NOTE]
 > This is used if you need to have the part in `sm.localData.set` and `sm.localData.tags` before the [ModDatabase](https://steamcommunity.com/sharedfiles/filedetails/?id=2504530003) detects you newer objects (so before you update your mod on Steam)
