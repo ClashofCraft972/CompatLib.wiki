@@ -62,7 +62,7 @@ In your mods, Create the `Compatlib` repository, create a `misc.json`, for the s
         "gasoline" : { "consume" : "d4d68946-aa03-4b8f-b1af-96b81ad4e305"},
         "electricity" : { "consume" : "910a7f2c-52b0-46eb-8873-ad13255539af"},
         "ammo" : { "consume" : "bfcfac34-db0f-42d6-bd0c-74a7a5c95e82"},
-        "water" : { "consume" : "869d4736-289a-4952-96cd-8a40117a2d28"}
+        "logic" : {}
         }
 }
 ```
